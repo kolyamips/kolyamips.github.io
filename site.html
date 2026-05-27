@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kolyamips // Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --text-dim: #888888;
+            --glow-soft: 0 0 8px rgba(255, 255, 255, 0.4);
+            --glow-strong: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Тусклая сетка на фоне */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 999;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px dashed #333;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            /* Мягкое свечение заголовков */
+            text-shadow: var(--glow-soft);
+        }
+
+        h2::before {
+            content: "> ";
+            color: var(--text-dim);
+            text-shadow: none;
+        }
+
+
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: none;
+        }
+
+        .terminal {
+            background-color: rgba(10, 10, 10, 0.8);
+            border: 1px solid #333;
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+            min-height: 300px;
+            cursor: text;
+        }
+
+        #terminal-output {
+            margin-bottom: 10px;
+            white-space: pre-wrap;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+        }
+
+        .prompt {
+            margin-right: 10px;
+            color: var(--text-dim);
+        }
+
+        #cmd-input {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: inherit;
+            flex-grow: 1;
+            outline: none;
+            text-shadow: var(--glow-soft);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background-color: var(--text-color);
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-chip {
+            padding: 10px 20px;
+            border: 1px solid #333;
+            border-radius: 2px;
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-chip:hover {
+            color: var(--text-color);
+            border-color: var(--text-color);
+            box-shadow: var(--glow-soft);
+            text-shadow: var(--glow-soft);
+        }
+
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .project-card {
+            border: 1px solid #333;
+            padding: 25px;
+            background: rgba(10, 10, 10, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: #555;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .btn-view {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+
+        .btn-view:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            box-shadow: var(--glow-strong);
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-links a:hover {
+            color: var(--text-color);
+            text-shadow: var(--glow-soft);
+        }
+
+        .sys-status {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+
+        @media (max-width: 768px) {
+            h2 { font-size: 1.5rem; }
+            section { padding: 50px 0; }
+            .terminal { padding: 15px; }
+            .contact-links { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="container">
+            <div class="terminal" id="terminal-container">
+                <div id="terminal-output"></div>
+                <div class="input-line">
+                    <span class="prompt">guest@portfolio:~$</span>
+                    <input type="text" id="cmd-input" autocomplete="off" spellcheck="false" autofocus>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <section id="about">
+            <h2>About</h2>
+            <p>
+                Java-разработчик, архитектор игровых систем и специалист по серверной оптимизации. Фокусируюсь на создании отказоустойчивых плагинов для Minecraft с упором на высокую производительность и эффективную работу с памятью в высоконагруженных средах (включая Paper/Folia). Проектирую комплексную игровую логику, оптимизирую многопоточные вычисления и управляю полным циклом интеграции серверных решений.
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2>Skills / Stack</h2>
+            <div class="skills-grid">
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">Java</span>
+                <span class="skill-chip">Reverse Engineering</span>
+                <span class="skill-chip">Security Testing</span>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects / Logs</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <h3>System Cleaner v5 RP</h3>
+                    <p>Приложение на Python для обеспечения конфиденциальности. Выполняет глубокую очистку системы, удаляет следы активности и управляет системными процессами. Разработано с использованием PyQt5.</p>
+                    <a href="#" class="btn-view">[VIEW_SOURCE]</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>breakaword</h3>
+                    <p>Веб-проект с настроенным CI/CD (непрерывная интеграция и развертывание) на Vercel через GitHub. Оптимизированные процессы сборки и управления директориями.</p>
+                    <a href="#" class="btn-view">[VIEW_SOURCE]</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="contact-links">
+                <a href="https://github.com/kolyamips" target="_blank" rel="noopener noreferrer">[ GitHub ]</a>
+                <a href="https://t.me/kolyamips" target="_blank" rel="noopener noreferrer">[ Telegram ]</a>
+            </div>
+            <div class="sys-status">
+                © 2026. All systems operational.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const output = document.getElementById('terminal-output');
+            const input = document.getElementById('cmd-input');
+            const terminalContainer = document.getElementById('terminal-container');
+
+
+            terminalContainer.addEventListener('click', () => {
+                input.focus();
+            });
+
+
+            const heroText = "Привет, я kolyamips // Software Developer on Java \nВведите 'help' для списка доступных команд.\n";
+            let i = 0;
+
+
+            function typeWriter() {
+                if (i < heroText.length) {
+                    output.innerHTML += heroText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            }
+
+            setTimeout(typeWriter, 500);
+
+
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const cmd = input.value.trim().toLowerCase();
+                    if (cmd !== '') {
+                        processCommand(cmd);
+                    }
+                    input.value = '';
+                }
+            });
+
+            function processCommand(cmd) {
+                output.innerHTML += `\n<span style="color:#888;">guest@portfolio:~$</span> ${cmd}\n`;
+
+                switch(cmd) {
+                    case 'help':
+                        output.innerHTML += `Доступные команды:\n- about    : Обо мне\n- skills   : Стек технологий\n- projects : Мои проекты\n- clear    : Очистить терминал\n`;
+                        break;
+                    case 'about':
+                        scrollToSection('about');
+                        output.innerHTML += `> Выполняется переход к модулю [ABOUT]...\n`;
+                        break;
+                    case 'skills':
+                        scrollToSection('skills');
+                        output.innerHTML += `> Выполняется переход к модулю [SKILLS]...\n`;
+                        break;
+                    case 'projects':
+                        scrollToSection('projects');
+                        output.innerHTML += `> Выполняется переход к модулю [PROJECTS]...\n`;
+                        break;
+                    case 'clear':
+                        output.innerHTML = '';
+                        break;
+                    default:
+                        output.innerHTML += `sh: command not found: ${cmd}. Введите 'help' для списка команд.\n`;
+                }
+
+                terminalContainer.scrollTop = terminalContainer.scrollHeight;
+            }
+
+            function scrollToSection(id) {
+                const section = document.getElementById(id);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            const viewButtons = document.querySelectorAll('.btn-view');
+            viewButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const originalText = btn.innerText;
+                    
+                    btn.innerText = '[ERROR: ACCESS_DENIED]';
+                    btn.style.color = '#ff0033';
+                    btn.style.borderColor = '#ff0033';
+                    btn.style.backgroundColor = 'rgba(255, 0, 51, 0.1)';
+                    btn.style.textShadow = '0 0 8px rgba(255, 0, 51, 0.8)';
+                    btn.style.boxShadow = '0 0 15px rgba(255, 0, 51, 0.5)';
+                    
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.style.color = '';
+                        btn.style.borderColor = '';
+                        btn.style.backgroundColor = '';
+                        btn.style.textShadow = '';
+                        btn.style.boxShadow = '';
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
